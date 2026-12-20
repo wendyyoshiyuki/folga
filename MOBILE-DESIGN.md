@@ -30,3 +30,12 @@ Leia antes de mexer na interface. Atualize quando uma decisão mudar.
 - O gasto pesa no mês da compra; a fatura só diz quando pagar.
 - Só entra a parte de quem usa o app.
 - Guardado: base de 252 dias úteis, valor bruto, antes do imposto.
+
+## Divisão com até 3 pessoas
+
+- Lugares fixos `p1`, `p2`, `p3` em `config.geral.pessoas`; renomear não mexe nos lançamentos. Quem já existia é `p1`.
+- Lançamento guarda `div: {modo, com, eu, vals, pcts}`. Registros antigos com `parte`/`dela` continuam valendo sem conversão.
+- Na divisão igual, os centavos que sobram ficam com quem usa o app.
+- Cada pessoa tem acerto próprio. Com uma só pessoa, a tela de acerto continua simples.
+- Gasto no cartão de uma pessoa gera dívida só da sua parte; o que os outros devem a ela não entra na conta.
+- Não dá para tirar do cadastro alguém que ainda aparece em lançamentos, cartões ou acertos.
