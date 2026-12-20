@@ -6,8 +6,8 @@
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
- "background_color": "#1b1d1f",
- "theme_color": "#1b1d1f",
+ "background_color": "#2a2e31",
+ "theme_color": "#2a2e31",
  "shortcuts": [
   {
    "name": "Lançar gasto",

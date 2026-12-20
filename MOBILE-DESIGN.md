@@ -1,0 +1,32 @@
+# Folga: decisões de design
+
+Leia antes de mexer na interface. Atualize quando uma decisão mudar.
+
+**O app.** Controle financeiro pessoal, uma pessoa, com contas divididas com mais alguém. Uso no Android, com uma mão, várias vezes ao dia. Pergunta central: quanto ainda posso gastar hoje?
+**Plataforma.** Android instalado pelo Chrome. Dados só no aparelho; funciona sem internet.
+**Estilo.** Grafite escuro com um laranja só, painéis translúcidos, raposa descansando. Escolha da pessoa, inclusive a saudação com o nome: não trocar por azul nem por tema claro.
+
+## Navegação
+- Abas (5): Hoje, Mês, Plano, Guardado, Acerto. Rótulos sempre visíveis.
+- Cabeçalho: esconder valores, buscar (Lançamentos), cadastro e ajustes. Nenhum deles vira aba.
+- Painéis: lançar gasto, boleto, renda, cartão, meta, dinheiro guardado, importar. Sempre com Cancelar ou Fechar.
+- Voltar do Android: fecha o painel; depois volta para Hoje; depois sai.
+
+## Regras visuais
+- Letra Inter. Tamanhos: 12 (menu), 14, 16, 20, 28 e o número principal. Pesos 300, 400 e 500.
+- Cantos: 16 campos, 24 botões, 28 painéis. Espaços múltiplos de 4.
+- Laranja `#d2460f` em botões com texto branco; `#f0602a` em ícones e marcas.
+- Toque mínimo de 48 px. Contraste mínimo de 4,5 para texto.
+- Uma métrica principal por tela. Listas usam linhas finas, não um cartão por item.
+
+## Comportamento
+- Toda ação que apaga ou salva um lançamento oferece Desfazer.
+- Deslizar a linha para a esquerda apaga só gasto avulso; parcelado e mensal abrem para editar.
+- Vibração só ao salvar, apagar, marcar e errar. Nunca ao navegar.
+- Tela vazia diz o que aparece ali e traz o botão que resolve.
+- Movimento curto, e desligado quando o celular pede menos animação.
+
+## Regras de cálculo
+- O gasto pesa no mês da compra; a fatura só diz quando pagar.
+- Só entra a parte de quem usa o app.
+- Guardado: base de 252 dias úteis, valor bruto, antes do imposto.
