@@ -8,6 +8,44 @@
  "display": "standalone",
  "background_color": "#1b1d1f",
  "theme_color": "#1b1d1f",
+ "shortcuts": [
+  {
+   "name": "Lançar gasto",
+   "short_name": "Lançar gasto",
+   "url": "./#lancar",
+   "icons": [
+    {
+     "src": "icone-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Lançar boleto",
+   "short_name": "Lançar boleto",
+   "url": "./#lancar-boleto",
+   "icons": [
+    {
+     "src": "icone-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Guardado",
+   "short_name": "Guardado",
+   "url": "./#guardado",
+   "icons": [
+    {
+     "src": "icone-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
+ ],
  "icons": [
   {
    "src": "icone-192.png",
