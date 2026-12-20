@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
 <title>Folga</title>
 <meta name="claude:search" content="App de organização financeira pessoal em português. Mostra quanto ainda dá para gastar em cada dia do mês, contando faturas de vários cartões, parcelas, boletos e despesas divididas em casal. A pessoa lança gastos, importa a fatura, define limites por categoria e metas, acompanha o dinheiro guardado com rendimento estimado pelo CDI, simula compras, vê um calendário diário e fecha o acerto do mês. Visual grafite escuro com painéis de vidro, detalhes em laranja e uma raposa descansando como logo. Também chamado de controle de gastos, orçamento ou divisor de contas.">
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="icone-192.png">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone-f9fd2482-192.png"><link rel="apple-touch-icon" href="icone-f9fd2482-192.png">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#3b4145">
 <script>/* Versão instalada: os dados ficam só neste aparelho (localStorage), com a mesma interface do banco usado no Claude. */
 (() => {
@@ -33,7 +33,7 @@
     const feito = m => { poe('folga-backup', p(h.getDate()) + '/' + p(h.getMonth() + 1) + '/' + h.getFullYear()); poe('folga-backup-em', Date.now()); mostraBk(); $('bkM').textContent = m; return true; };
     const l = document.createElement('a'); l.href = URL.createObjectURL(new File([t], nome, { type: 'application/json' })); l.download = nome; l.click(); setTimeout(() => URL.revokeObjectURL(l.href), 9000);
     return feito('Backup salvo nos downloads. Guarde uma cópia fora do celular, como no Drive.'); }
-  const VERSAO = '3fbf54a89e', dia = 864e5, txt = k => { try { return localStorage.getItem(k) || ''; } catch { return ''; } }, poe = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
+  const VERSAO = 'efbe279957', dia = 864e5, txt = k => { try { return localStorage.getItem(k) || ''; } catch { return ''; } }, poe = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
   const cartao = (t, p, b1, f1, b2, f2) => { const d = document.createElement('div'); d.className = 'card stackv'; d.style.gap = '12px';
     const x = document.createElement('div'), h = document.createElement('h3'), q = document.createElement('p'), l = document.createElement('div'); h.textContent = t; q.className = 'soft'; q.textContent = p; x.append(h, q); l.className = 'row';
     [[b1, f1, 'p'], [b2, f2, '']].forEach(([n, f, k]) => { if (!n) return; const b = document.createElement('button'); b.type = 'button'; b.textContent = n; b.className = k; b.onclick = () => f(d); l.append(b); }); d.append(x, l); return d; };

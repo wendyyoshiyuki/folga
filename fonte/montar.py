@@ -16,7 +16,12 @@ i=s.index('<form id="cfg"');j=s.index('</form>',i)+7;s=s[:j]+''' <div class="sta
  <div class="stackv card"><h2>App</h2><div class="row sp"><p id="vN" class="soft" aria-live="polite"></p><button type="button" id="vB">Procurar atualização</button></div></div>'''+s[j:]
 O.mkdir(exist_ok=True)
 man=json.dumps({"name":"Folga","short_name":"Folga","lang":"pt-BR","id":"./","start_url":"./","scope":"./","display":"standalone","background_color":"#2a2e31","theme_color":"#2a2e31","shortcuts":[{"name":n,"short_name":n,"url":u,"icons":[{"src":"icone-192.png","sizes":"192x192","type":"image/png"}]} for n,u in(("Lançar gasto","./#lancar"),("Lançar boleto","./#lancar-boleto"),("Guardado","./#guardado"))],"icons":[{"src":f"icone-{t}.png","sizes":f"{t}x{t}","type":"image/png","purpose":p} for t in(192,512) for p in("any","maskable")]},ensure_ascii=False,indent=1)
-sw=(S/'sw.js').read_text();v=hashlib.sha256((s+man+sw).encode()).hexdigest()[:10]
+# O Chrome só percebe ícone novo se o nome do arquivo mudar: o nome leva um código do conteúdo.
+ic=hashlib.sha256((S/'icone-512.png').read_bytes()).hexdigest()[:8]
+for t in('192','512'):s=s.replace(f'icone-{t}.png',f'icone-{ic}-{t}.png');man=man.replace(f'icone-{t}.png',f'icone-{ic}-{t}.png')
+sw=(S/'sw.js').read_text().replace("'icone-192.png'",f"'icone-{ic}-192.png'").replace("'icone-512.png'",f"'icone-{ic}-512.png'");v=hashlib.sha256((s+man+sw).encode()).hexdigest()[:10]
 (O/'index.html').write_text(s.replace('__VERSAO__',v));(O/'manifest.webmanifest').write_text(man);(O/'sw.js').write_text(sw.replace('__VERSAO__',v));(O/'.nojekyll').write_text('')
-for f in('inter.woff2','inter-LICENSE.txt','icone-192.png','icone-512.png'):shutil.copy(S/f,O/f)
+for f in('inter.woff2','inter-LICENSE.txt'):shutil.copy(S/f,O/f)
+for x in O.glob('icone-*.png'):x.unlink()
+for t in('192','512'):shutil.copy(S/f'icone-{t}.png',O/f'icone-{ic}-{t}.png')
 print('versão',v)
