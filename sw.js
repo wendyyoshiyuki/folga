@@ -1,4 +1,4 @@
-const V = 'folga-d5443ad75b', ARQ = ['./', 'manifest.webmanifest', 'inter.woff2', 'icone-f9fd2482-192.png', 'icone-f9fd2482-512.png'];
+const V = 'folga-bbd6adf656', ARQ = ['./', 'manifest.webmanifest', 'inter.woff2', 'icone-f9fd2482-192.png', 'icone-f9fd2482-512.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(V).then(c => c.addAll(ARQ.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('folga-') && x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

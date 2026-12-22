@@ -39,3 +39,12 @@ Leia antes de mexer na interface. Atualize quando uma decisão mudar.
 - Cada pessoa tem acerto próprio. Com uma só pessoa, a tela de acerto continua simples.
 - Gasto no cartão de uma pessoa gera dívida só da sua parte; o que os outros devem a ela não entra na conta.
 - Não dá para tirar do cadastro alguém que ainda aparece em lançamentos, cartões ou acertos.
+
+## Resumo da semana
+
+- Semana de segunda a domingo. Conta só compras, pela data da compra e só a parte de quem usa; boletos, assinaturas e parcelas antigas ficam de fora (a mesma regra do calendário).
+- O aviso "Sua semana fechou" aparece na tela Hoje até ser aberto (`folga-semana` no aparelho). A semana atual fica sempre em "Esta semana".
+- Só compara com semanas inteiras já lançadas. Semana em andamento compara com os mesmos dias da anterior.
+- 12 ou mais compras no mesmo dia indicam lançamento em lote: some o gráfico por dia e a comparação, e aparece um aviso.
+- O que dá para gastar até domingo é uma faixa (80% a 100%), não um número exato, para não virar convite a gastar tudo.
+- Um ponto para olhar por semana, nunca uma lista de broncas.
