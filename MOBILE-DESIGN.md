@@ -48,3 +48,13 @@ Leia antes de mexer na interface. Atualize quando uma decisão mudar.
 - 12 ou mais compras no mesmo dia indicam lançamento em lote: some o gráfico por dia e a comparação, e aparece um aviso.
 - O que dá para gastar até domingo é uma faixa (80% a 100%), não um número exato, para não virar convite a gastar tudo.
 - Um ponto para olhar por semana, nunca uma lista de broncas.
+
+## Avisos do banco e "Para aprovar"
+
+- Só existe no app Android (`android/`), que abre esta mesma página e oferece `window.FolgaAndroid`. No navegador, tudo isso fica escondido.
+- O Android só filtra (banco escolhido e texto que fala de dinheiro) e guarda. Quem entende o texto é `leAviso`, na página: dá para corrigir a leitura sem reinstalar.
+- Nada entra nas contas sem aprovação. O que não foi entendido aparece como "Não entendi"; o que foi ignorado pode ser visto e trazido de volta.
+- Aviso de fatura é ignorado, porque as compras já entram uma a uma. Lançamento igual ou aviso repetido é sinalizado, nunca apagado sozinho.
+- O cartão é sugerido pelo nome do banco e aprendido na primeira vez que se confere (`config.geral.meios`).
+- O aviso da própria Folga não mostra valores, porque aparece na tela bloqueada.
+- Textos já resolvidos somem depois de 30 dias. A chave que assina o app não fica neste repositório.

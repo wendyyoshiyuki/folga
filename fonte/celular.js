@@ -20,10 +20,11 @@
   window.folgaCDI = async () => { try { const x = await fetch('https://api.bcb.gov.br/dados/serie/bcdata.sgs.4389/dados/ultimos/1?formato=json', { signal: AbortSignal.timeout(8000), credentials: 'omit', referrerPolicy: 'no-referrer' }), v = Number((await x.json())[0].valor); return v > 0 && v < 50 ? v : null; } catch { return null; } };
   navigator.storage?.persist?.().catch(() => {});
 
-  const COL = ['itens', 'cartoes', 'pagos', 'acertos', 'metas', 'guardados', 'config'], $ = i => document.getElementById(i);
+  const COL = ['itens', 'cartoes', 'pagos', 'acertos', 'metas', 'guardados', 'avisos', 'config'], $ = i => document.getElementById(i);
   let mostraBk = () => {};
   async function salva() { const h = new Date(), p = n => String(n).padStart(2, '0'), nome = `folga-backup-${h.getFullYear()}-${p(h.getMonth() + 1)}-${p(h.getDate())}.json`, t = JSON.stringify({ app: 'folga', versao: 1, dados: le() });
     const feito = m => { poe('folga-backup', p(h.getDate()) + '/' + p(h.getMonth() + 1) + '/' + h.getFullYear()); poe('folga-backup-em', Date.now()); mostraBk(); $('bkM').textContent = m; return true; };
+    if (window.FolgaAndroid) return window.FolgaAndroid.salva(nome, t) ? feito('Backup salvo em Downloads. Guarde uma cópia fora do celular, como no Drive.') : ($('bkM').textContent = 'Não consegui salvar o backup.', false);
     const l = document.createElement('a'); l.href = URL.createObjectURL(new File([t], nome, { type: 'application/json' })); l.download = nome; l.click(); setTimeout(() => URL.revokeObjectURL(l.href), 9000);
     return feito('Backup salvo nos downloads. Guarde uma cópia fora do celular, como no Drive.'); }
   const VERSAO = '__VERSAO__', dia = 864e5, txt = k => { try { return localStorage.getItem(k) || ''; } catch { return ''; } }, poe = (k, v) => { try { localStorage.setItem(k, v); } catch {} };

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="gasto" android:icon="@mipmap/icone" android:shortcutShortLabel="@string/at_gasto">
+        <intent android:action="lancar" android:targetPackage="br.com.folga.app" android:targetClass="br.com.folga.app.Tela" />
+    </shortcut>
+    <shortcut android:shortcutId="aprovar" android:icon="@mipmap/icone" android:shortcutShortLabel="@string/at_aprovar">
+        <intent android:action="aprovar" android:targetPackage="br.com.folga.app" android:targetClass="br.com.folga.app.Tela" />
+    </shortcut>
+</shortcuts>

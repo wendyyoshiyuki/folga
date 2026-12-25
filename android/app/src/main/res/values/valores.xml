@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="fundo">#2a2e31</color>
+    <string name="at_gasto">Lançar gasto</string>
+    <string name="at_aprovar">Para aprovar</string>
+    <style name="Folga" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/fundo</item>
+        <item name="android:statusBarColor">#3b4145</item>
+        <item name="android:navigationBarColor">#151617</item>
+        <item name="android:colorAccent">#f0602a</item>
+    </style>
+</resources>

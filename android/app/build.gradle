@@ -1,0 +1,23 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'br.com.folga.app'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'br.com.folga.app'
+        minSdk 29
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+    // A chave fica fora do repositório: caminho e senha vêm do ambiente.
+    signingConfigs {
+        folga {
+            def k = System.getenv('FOLGA_CHAVE')
+            if (k) { storeFile file(k); storePassword System.getenv('FOLGA_SENHA'); keyAlias 'folga'; keyPassword System.getenv('FOLGA_SENHA') }
+        }
+    }
+    buildTypes { release { minifyEnabled false; if (System.getenv('FOLGA_CHAVE')) signingConfig signingConfigs.folga } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    lint { checkReleaseBuilds false }
+}
+dependencies { testImplementation 'junit:junit:4.13.2' }
