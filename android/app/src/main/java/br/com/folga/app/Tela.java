@@ -10,9 +10,11 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.SystemClock;
 import android.provider.MediaStore;
 import android.provider.Settings;
 import android.webkit.JavascriptInterface;
+import android.webkit.RenderProcessGoneDetail;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
@@ -31,6 +33,7 @@ public class Tela extends Activity {
     private WebView web;
     private ValueCallback<Uri[]> arquivo;
     private volatile boolean visivel;
+    private static long ultimaQueda = -30001;
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b);
@@ -52,6 +55,14 @@ public class Tela extends Activity {
             }
             @Override public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) {
                 if (r.isForMainFrame()) v.loadDataWithBaseURL(null, SEM_REDE, "text/html", "utf-8", null);
+            }
+            /* sem isto, quando o Android encerra a página (falta de memória), o app inteiro cai e leva junto a leitura dos avisos */
+            @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) {
+                long agora = SystemClock.elapsedRealtime();
+                boolean reabre = visivel && agora - ultimaQueda > 30000;
+                ultimaQueda = agora;
+                if (reabre) recreate(); else finish();
+                return true;
             }
         });
         web.setWebChromeClient(new WebChromeClient() {
