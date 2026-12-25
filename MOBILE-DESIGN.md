@@ -58,3 +58,16 @@ Leia antes de mexer na interface. Atualize quando uma decisão mudar.
 - O cartão é sugerido pelo nome do banco e aprendido na primeira vez que se confere (`config.geral.meios`).
 - O aviso da própria Folga não mostra valores, porque aparece na tela bloqueada.
 - Textos já resolvidos somem depois de 30 dias. A chave que assina o app não fica neste repositório.
+
+## Código e testes
+
+- A origem fica em `fonte/`; `python3 fonte/montar.py` gera os arquivos da raiz, que são os publicados. Nunca editar `index.html` da raiz direto.
+- `testes/etapa*.py` testam o app montado no Chrome com dados inventados. `testes/retrato.py ANTIGA NOVA` compara o texto de todas as telas e meses entre duas versões. O repositório é público: nenhum dado real entra aqui.
+
+## Virada, reajuste, estorno e acerto
+
+- Na virada, até o dia 15, o app pergunta uma vez se leva a sobra ou a falta. A escolha fica em `config.geral.vira['aaaa-mm']`; com `leva` ligado não pergunta.
+- Mudar o valor ou a divisão de uma conta mensal pergunta desde quando vale. `fx: [{de, valor, div, parte}]` guarda os trechos; `ajustes` antigos continuam valendo. Mudar só o nome não pergunta.
+- Estorno (`est: [{data, valor}]`) entra negativo no mês e na fatura em que voltou, dividido como a compra. `can` marca a primeira parcela cancelada.
+- O acerto abre com o valor inteiro preenchido e aceita uma parte.
+- Backup automático regrava um arquivo escolhido pela pessoa. Não grava se restar menos da metade dos dados. Restaurar guarda antes uma cópia em `folga-antes`.
