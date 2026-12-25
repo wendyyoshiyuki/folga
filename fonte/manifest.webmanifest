@@ -1,0 +1,75 @@
+{
+ "name": "Folga",
+ "short_name": "Folga",
+ "lang": "pt-BR",
+ "id": "./",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#2a2e31",
+ "theme_color": "#2a2e31",
+ "shortcuts": [
+  {
+   "name": "Lançar gasto",
+   "short_name": "Lançar gasto",
+   "url": "./#lancar",
+   "icons": [
+    {
+     "src": "icone-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Lançar boleto",
+   "short_name": "Lançar boleto",
+   "url": "./#lancar-boleto",
+   "icons": [
+    {
+     "src": "icone-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Guardado",
+   "short_name": "Guardado",
+   "url": "./#guardado",
+   "icons": [
+    {
+     "src": "icone-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
+ ],
+ "icons": [
+  {
+   "src": "icone-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icone-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "icone-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icone-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
