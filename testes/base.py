@@ -25,7 +25,7 @@ class App:
     def __init__(s, b, url, dados, quando, extra=None, antes=''):
         s.erros = []
         c = s.c = b.new_context(viewport={'width': 412, 'height': 915}, has_touch=True, is_mobile=True, timezone_id='America/Sao_Paulo', locale='pt-BR', service_workers='block')
-        pg = s.pg = c.new_page(); pg.clock.set_fixed_time(quando); pg.on('pageerror', lambda e: s.erros.append(str(e)))
+        pg = s.pg = c.new_page(); pg.set_default_timeout(6000); pg.clock.set_fixed_time(quando); pg.on('pageerror', lambda e: s.erros.append(str(e)))
         pg.route('https://**', lambda r: r.abort())
         ls = {'folga-dados': json.dumps(dados), 'folga-bv': '1', 'folga-backup-em': '99999999999999', **(extra or {})}
         pg.add_init_script("if(!sessionStorage.x){sessionStorage.x=1;const o=%s;for(const k in o)localStorage.setItem(k,o[k])}%s" % (json.dumps(ls), antes))

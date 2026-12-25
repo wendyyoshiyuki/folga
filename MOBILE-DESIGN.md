@@ -71,3 +71,10 @@ Leia antes de mexer na interface. Atualize quando uma decisão mudar.
 - Estorno (`est: [{data, valor}]`) entra negativo no mês e na fatura em que voltou, dividido como a compra. `can` marca a primeira parcela cancelada.
 - O acerto abre com o valor inteiro preenchido e aceita uma parte.
 - Backup automático regrava um arquivo escolhido pela pessoa. Não grava se restar menos da metade dos dados. Restaurar guarda antes uma cópia em `folga-antes`.
+
+## Conta até o salário, contas do ano e simulador
+
+- `config.geral.conta = {valor, data, pg, px, ac}` guarda o saldo digitado e o que já estava pago naquele momento. O valor do dia não depende dele. Só a linha em "Contas por perto" usa.
+- Conta que já estava vencida quando o saldo foi digitado e foi marcada depois conta como paga antes do saldo.
+- `rep: 'anual'` se comporta como a mensal, uma vez por ano. Com `sep: 'aaaa-mm'`, a folga separa um pouco por mês até lá, e o mês da conta recebe tudo de volta (`separa`). O último mês leva os centavos da divisão.
+- `habito()` é a média do que foi gasto no dia a dia em até 3 meses completos, com pelo menos 2. Entra no simulador e no gráfico da renda, nunca no valor do dia.
