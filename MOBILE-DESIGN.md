@@ -87,3 +87,9 @@ Leia antes de mexer na interface. Atualize quando uma decisão mudar.
 - `config.geral.fats['fat<cartão>-aaaa-mm']` guarda o total cobrado pelo banco. A diferença pode virar um gasto "Não identificado".
 - `share_target` recebe CSV ou OFX em `./receber`; o `sw.js` guarda no cache `recebido`, fora da internet, e a tela de importar apaga ao ler.
 - Avisos depois de salvar, sem travar: gasto igual no mesmo dia e limite da categoria estourado.
+
+## Relatório completo
+
+- Abre pelos resumos curtos, que continuam iguais. O do mês traz tudo; o da semana, só dias, categorias e compras.
+- Gráficos de uma série só, com um destaque laranja. Tocar numa barra mostra o valor na legenda. Todo gráfico tem o número escrito perto.
+- "Salvar em PDF" imprime uma cópia clara (`#papel`). Não aparece no app Android, que não imprime.
