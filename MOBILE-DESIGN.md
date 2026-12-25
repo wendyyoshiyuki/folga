@@ -78,3 +78,12 @@ Leia antes de mexer na interface. Atualize quando uma decisão mudar.
 - Conta que já estava vencida quando o saldo foi digitado e foi marcada depois conta como paga antes do saldo.
 - `rep: 'anual'` se comporta como a mensal, uma vez por ano. Com `sep: 'aaaa-mm'`, a folga separa um pouco por mês até lá, e o mês da conta recebe tudo de volta (`separa`). O último mês leva os centavos da divisão.
 - `habito()` é a média do que foi gasto no dia a dia em até 3 meses completos, com pelo menos 2. Entra no simulador e no gráfico da renda, nunca no valor do dia.
+
+## Categorias, fatura e arquivo recebido
+
+- Ao lançar gasto, uma linha só de categorias, da mais usada para a menos usada, que rola para o lado. O nome é opcional: sem ele, usa o da categoria e marca `sn`, e a importação pode trocar pelo nome da fatura.
+- `aprende(nome)` devolve a categoria que a pessoa já escolheu para aquele nome. Vale para lançamentos novos e para a importação; os antigos não mudam.
+- Na importação, valor negativo é estorno e se liga a uma compra do mesmo cartão. Pagamento de fatura é ignorado. Importar tem Desfazer.
+- `config.geral.fats['fat<cartão>-aaaa-mm']` guarda o total cobrado pelo banco. A diferença pode virar um gasto "Não identificado".
+- `share_target` recebe CSV ou OFX em `./receber`; o `sw.js` guarda no cache `recebido`, fora da internet, e a tela de importar apaga ao ler.
+- Avisos depois de salvar, sem travar: gasto igual no mesmo dia e limite da categoria estourado.

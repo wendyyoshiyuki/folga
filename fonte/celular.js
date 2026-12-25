@@ -19,6 +19,8 @@
   /* CDI anualizado publicado pelo Banco Central (série 4389). Nenhum dado seu é enviado. */
   window.folgaCDI = async () => { try { const x = await fetch('https://api.bcb.gov.br/dados/serie/bcdata.sgs.4389/dados/ultimos/1?formato=json', { signal: AbortSignal.timeout(8000), credentials: 'omit', referrerPolicy: 'no-referrer' }), v = Number((await x.json())[0].valor); return v > 0 && v < 50 ? v : null; } catch { return null; } };
   navigator.storage?.persist?.().catch(() => {});
+  /* arquivo mandado pelo Compartilhar do Android, guardado pelo sw.js até a tela de importar abrir */
+  window.folgaRecebido = async () => { try { const c = await caches.open('recebido'), r = await c.match('./recebido'); if (!r) return null; const b = await r.arrayBuffer(); await c.delete('./recebido'); return b.byteLength ? b : null; } catch { return null; } };
 
   const COL = ['itens', 'cartoes', 'pagos', 'acertos', 'metas', 'guardados', 'avisos', 'config'], $ = i => document.getElementById(i);
   let mostraBk = () => {};

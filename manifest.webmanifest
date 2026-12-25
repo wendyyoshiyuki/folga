@@ -8,6 +8,20 @@
  "display": "standalone",
  "background_color": "#2a2e31",
  "theme_color": "#2a2e31",
+ "share_target": {
+  "action": "./receber",
+  "method": "POST",
+  "enctype": "multipart/form-data",
+  "params": {
+   "text": "texto",
+   "files": [
+    {
+     "name": "arquivo",
+     "accept": ["text/csv", "text/comma-separated-values", "application/csv", "text/plain", "application/x-ofx", "application/ofx", "application/octet-stream", ".csv", ".ofx", ".txt"]
+    }
+   ]
+  }
+ },
  "shortcuts": [
   {
    "name": "Lançar gasto",

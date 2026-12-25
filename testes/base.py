@@ -33,7 +33,7 @@ class App:
     def aba(s, t): s.pg.evaluate(f"location.hash='{t}'"); s.pg.wait_for_timeout(60)
     def js(s, x, *a): return s.pg.evaluate(x, *a)
     def texto(s, q): return s.pg.inner_text(q).replace('\n', ' ').replace('\u00a0', ' ')
-    def clica(s, q): s.pg.locator(q).locator('visible=true').first.click(); s.pg.wait_for_timeout(120)
+    def clica(s, q): s.pg.locator(q).locator('visible=true').first.click(); s.pg.wait_for_timeout(300)
     def poe(s, q, v): s.pg.fill(q, v); s.pg.wait_for_timeout(40)
     def salva(s): s.clica('#f button[type=submit]'); s.pg.wait_for_timeout(150)
     def dados(s): return json.loads(s.js("localStorage['folga-dados']"))
