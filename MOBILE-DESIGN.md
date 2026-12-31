@@ -4,20 +4,35 @@ Leia antes de mexer na interface. Atualize quando uma decisão mudar.
 
 **O app.** Controle financeiro pessoal, uma pessoa, com contas divididas com mais alguém. Uso no Android, com uma mão, várias vezes ao dia. Pergunta central: quanto ainda posso gastar hoje?
 **Plataforma.** Android instalado pelo Chrome. Dados só no aparelho; funciona sem internet.
-**Estilo.** Grafite escuro com um laranja só, painéis translúcidos, raposa descansando. Escolha da pessoa, inclusive a saudação com o nome: não trocar por azul nem por tema claro.
+**Estilo.** Mostrador de relógio: grafite escuro, números finos e grandes, um laranja só, raposa descansando. Escolha da pessoa, inclusive a saudação com o nome: não trocar por azul nem por tema claro.
 
 ## Navegação
 - Abas (5): Hoje, Mês, Plano, Guardado, Acerto. Rótulos sempre visíveis.
-- Cabeçalho: esconder valores, buscar (Lançamentos), cadastro e ajustes. Nenhum deles vira aba.
-- Painéis: lançar gasto, boleto, renda, cartão, meta, dinheiro guardado, importar. Sempre com Cancelar ou Fechar.
+- "Lançar gasto" fica acima das abas em Hoje e Mês; nas outras, vira um botão quadrado com "+".
+- O cabeçalho com saudação, esconder valores, buscar e ajustes aparece só em Hoje. As outras abas têm só o título e o que é delas.
+- Painéis: conta do dia, boleto, renda, cartão, meta, dinheiro guardado, importar. Sempre com Cancelar ou Fechar.
 - Voltar do Android: fecha o painel; depois volta para Hoje; depois sai.
 
+## Hoje, Mês e Lançar
+- **Hoje** cabe em uma tela, sem rolar: o número, a conta que pede ação e os últimos gastos. `cabe()` tira linhas dos últimos gastos e depois encolhe o mostrador até caber. Um aviso de fechamento por vez, o mês antes da semana. Calendário fica em Mês; "E se eu comprar" fica em Plano.
+- **Mês** abre com cada grupo fechado, mostrando só o total. Contas a pagar, calendário e próximos meses também abrem com um toque.
+- **Lançar** é digitar o valor e tocar na categoria: já está salvo, e a tela fica aberta para o próximo, com Desfazer. O cartão fica para a próxima vez (`folga-meio`, no aparelho); pessoa e data valem enquanto a tela está aberta; nome e parcelas valem para um gasto só.
+- Nome, parcelas, pessoa e data ficam em "Mudar". Dividir por valor, repetir e trocar a fatura ficam no formulário completo, em "Mais opções".
+- Tudo que resume pode ser aberto: tocar no mostrador mostra a conta inteira do dia; tocar no arco de Mês mostra o resumo do mês, ou a conta dele se ainda não chegou.
+
+## Mostrador
+- Um traço por dia do mês. O comprimento é o que foi gasto naquele dia; ponto é dia sem gasto; o ponteiro laranja é hoje. Com os valores escondidos, os traços ficam todos iguais.
+- No arco de Mês, cada pedaço cinza é um grupo de gasto, do maior para o menor, e o arco laranja é o que sobra.
+- O número encolhe conforme os dígitos. Os dias escritos em volta ficam sempre com 14 px.
+- Nada no mostrador é a única forma de saber algo: os mesmos valores estão escritos embaixo ou no painel que ele abre.
+
 ## Regras visuais
-- Letra Inter. Tamanhos: 12 (menu), 14, 16, 20, 28 e o número principal. Pesos 300, 400 e 500.
-- Cantos: 16 campos, 24 botões, 28 painéis. Espaços múltiplos de 4.
-- Laranja `#d2460f` em botões com texto branco; `#f0602a` em ícones e marcas.
-- Toque mínimo de 48 px. Contraste mínimo de 4,5 para texto.
-- Uma métrica principal por tela. Listas usam linhas finas, não um cartão por item.
+- Letra Jost (`jost.woff2`, licença junto). Números grandes com peso 300, texto com 400, nomes com 500. Tamanhos: 14 (menu e legendas), 15, 16, 17, 20, 28 e o número principal.
+- Fundo `#1c1f21`, painel `#25292b`, botão `#33383b`, texto `#f1efec`, texto secundário `#b3b8ba`, linha `#3b4144`.
+- Laranja `#d2460f` em botões com texto branco; `#f0602a` em ponteiro, ícones e marcas. Um botão laranja por tela.
+- Ícones Lucide de traço (`lucide-LICENSE.txt`). Setas são ícones, nunca caracteres.
+- Toque mínimo de 48 px. Contraste mínimo de 4,5 para texto. `testes/tela.py` mede os dois, a largura e se Hoje e Mês cabem.
+- Uma métrica principal por tela. Listas usam linhas finas, não um cartão por item. O "R$" some das listas na tela, mas continua lá para quem usa leitor.
 
 ## Comportamento
 - Toda ação que apaga ou salva um lançamento oferece Desfazer.
@@ -62,7 +77,7 @@ Leia antes de mexer na interface. Atualize quando uma decisão mudar.
 ## Código e testes
 
 - A origem fica em `fonte/`; `python3 fonte/montar.py` gera os arquivos da raiz, que são os publicados. Nunca editar `index.html` da raiz direto.
-- `testes/etapa*.py` testam o app montado no Chrome com dados inventados. `testes/retrato.py ANTIGA NOVA` compara o texto de todas as telas e meses entre duas versões. O repositório é público: nenhum dado real entra aqui.
+- `testes/*.py` testam o app montado no Chrome com dados inventados. `testes/base.py` tem os caminhos das telas (`abre`, `conta`, `lanca`, `formulario`): quando uma tela mudar de lugar, mude ali. As esperas são fixas; no máximo 4 testes ao mesmo tempo. `testes/retrato.py ANTIGA NOVA` compara o texto de todas as telas e meses entre duas versões. O repositório é público: nenhum dado real entra aqui.
 
 ## Virada, reajuste, estorno e acerto
 
@@ -74,14 +89,14 @@ Leia antes de mexer na interface. Atualize quando uma decisão mudar.
 
 ## Conta até o salário, contas do ano e simulador
 
-- `config.geral.conta = {valor, data, pg, px, ac}` guarda o saldo digitado e o que já estava pago naquele momento. O valor do dia não depende dele. Só a linha em "Contas por perto" usa.
+- `config.geral.conta = {valor, data, pg, px, ac}` guarda o saldo digitado e o que já estava pago naquele momento. O valor do dia não depende dele. Só a linha em "Contas a pagar", em Mês, usa; ela aparece em Hoje quando o dinheiro não vai dar.
 - Conta que já estava vencida quando o saldo foi digitado e foi marcada depois conta como paga antes do saldo.
 - `rep: 'anual'` se comporta como a mensal, uma vez por ano. Com `sep: 'aaaa-mm'`, a folga separa um pouco por mês até lá, e o mês da conta recebe tudo de volta (`separa`). O último mês leva os centavos da divisão.
 - `habito()` é a média do que foi gasto no dia a dia em até 3 meses completos, com pelo menos 2. Entra no simulador e no gráfico da renda, nunca no valor do dia.
 
 ## Categorias, fatura e arquivo recebido
 
-- Ao lançar gasto, uma linha só de categorias, da mais usada para a menos usada, que rola para o lado. O nome é opcional: sem ele, usa o da categoria e marca `sn`, e a importação pode trocar pelo nome da fatura.
+- Ao lançar gasto, aparecem as 7 categorias mais usadas em 120 dias, sempre na mesma ordem, e o resto fica em "Mais". No formulário completo elas ficam numa linha que rola para o lado. O nome é opcional: sem ele, usa o da categoria e marca `sn`, e a importação pode trocar pelo nome da fatura.
 - `aprende(nome)` devolve a categoria que a pessoa já escolheu para aquele nome. Vale para lançamentos novos e para a importação; os antigos não mudam.
 - Na importação, valor negativo é estorno e se liga a uma compra do mesmo cartão. Pagamento de fatura é ignorado. Importar tem Desfazer.
 - `config.geral.fats['fat<cartão>-aaaa-mm']` guarda o total cobrado pelo banco. A diferença pode virar um gasto "Não identificado".
