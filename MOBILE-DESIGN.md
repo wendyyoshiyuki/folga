@@ -93,3 +93,15 @@ Leia antes de mexer na interface. Atualize quando uma decisão mudar.
 - Abre pelos resumos curtos, que continuam iguais. O do mês traz tudo; o da semana, só dias, categorias e compras.
 - Gráficos de uma série só, com um destaque laranja. Tocar numa barra mostra o valor na legenda. Todo gráfico tem o número escrito perto.
 - "Salvar em PDF" imprime uma cópia clara (`#papel`). Não aparece no app Android, que não imprime.
+
+## Vale alimentação e refeição
+
+- O vale é outra forma de pagamento, em `vales/{id}`, e não um cartão nem o Pix. O gasto nele guarda `meio: <id do vale>`, sai do saldo do vale e fica fora da folga, dos totais do mês, dos limites e da média do dia a dia. Onde esses números aparecem, o vale vem à parte, com "no vale".
+- `saldo` é o que a pessoa leu no cartão em `data`. O saldo de hoje soma as recargas e tira os gastos de `data` em diante; `ja` são os gastos do próprio dia que o saldo já contava. Gasto com data anterior não mexe no saldo.
+- Recarga todo mês no `dia` (31 cai no último dia dos meses curtos). `acumula: false` zera a sobra a cada recarga. O padrão é acumular.
+- `rec` é o último mês de recarga já contado, quando ela caiu antes ou depois do dia. Só se pergunta isso se a recarga estiver a até 5 dias.
+- `antes: [{ate, valor, dia, acumula}]` guarda a regra antiga quando a recarga muda depois de já ter caído alguma. Conferir o saldo recomeça a conta e apaga essa história.
+- Conferir o saldo oferece lançar a diferença como um gasto só, para quem não anota cada compra.
+- Vale não parcela nem se repete. Sem nome nem categoria, o gasto usa Mercado (alimentação) ou Restaurante (refeição).
+- Gasto dividido no vale entra no acerto como qualquer outro pagamento de quem usa o app.
+- Vale com gastos não se apaga, se encerra (`fim`): a recarga para, ele some do lançamento e os gastos continuam sendo do vale.

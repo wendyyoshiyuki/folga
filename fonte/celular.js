@@ -22,7 +22,7 @@
   /* arquivo mandado pelo Compartilhar do Android, guardado pelo sw.js até a tela de importar abrir */
   window.folgaRecebido = async () => { try { const c = await caches.open('recebido'), r = await c.match('./recebido'); if (!r) return null; const b = await r.arrayBuffer(); await c.delete('./recebido'); return b.byteLength ? b : null; } catch { return null; } };
 
-  const COL = ['itens', 'cartoes', 'pagos', 'acertos', 'metas', 'guardados', 'avisos', 'config'], $ = i => document.getElementById(i);
+  const COL = ['itens', 'cartoes', 'pagos', 'acertos', 'metas', 'guardados', 'vales', 'avisos', 'config'], $ = i => document.getElementById(i);
   let mostraBk = () => {};
   async function salva() { const h = new Date(), p = n => String(n).padStart(2, '0'), nome = `folga-backup-${h.getFullYear()}-${p(h.getMonth() + 1)}-${p(h.getDate())}.json`, t = JSON.stringify({ app: 'folga', versao: 1, dados: le() });
     const feito = m => { poe('folga-backup', p(h.getDate()) + '/' + p(h.getMonth() + 1) + '/' + h.getFullYear()); poe('folga-backup-em', Date.now()); mostraBk(); $('bkM').textContent = m; return true; };
