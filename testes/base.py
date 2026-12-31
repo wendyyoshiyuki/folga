@@ -32,9 +32,26 @@ class App:
         pg.goto(url, wait_until='domcontentloaded'); pg.wait_for_function("!document.body.classList.contains('car')"); pg.wait_for_timeout(100)
     def aba(s, t): s.pg.evaluate(f"location.hash='{t}'"); s.pg.wait_for_timeout(60)
     def js(s, x, *a): return s.pg.evaluate(x, *a)
-    def texto(s, q): return s.pg.inner_text(q).replace('\n', ' ').replace('\u00a0', ' ')
+    def texto(s, q): return ' '.join(s.pg.inner_text(q).split())
     def clica(s, q): s.pg.locator(q).locator('visible=true').first.click(); s.pg.wait_for_timeout(300)
     def poe(s, q, v): s.pg.fill(q, v); s.pg.wait_for_timeout(40)
     def salva(s): s.clica('#f button[type=submit]'); s.pg.wait_for_timeout(150)
+    # ---- caminhos das telas ----
+    def abre(s, q='[data-abre^="g:"]'):  # em Mês, os grupos e as linhas começam fechados
+        while s.js("q=>{const e=[...document.querySelectorAll('section:not([hidden]) '+q)].find(e=>e.getAttribute('aria-expanded')==='false'&&e.offsetParent);e?.click();return!!e}", q): pass
+        s.pg.wait_for_timeout(60)
+    def conta(s):  # em Hoje, a conta inteira abre ao tocar no mostrador
+        if s.js("document.querySelector('section[data-v=hoje]').hidden"): s.aba('hoje')
+        s.clica('#mo'); t = s.texto('#fsC'); s.clica('[data-a=fsx]'); return t
+    def tecla(s, v): [s.js("k=>document.querySelector(`#lK [data-k=\"${k}\"]`).click()", k) for k in str(v).replace('.', '').replace(',', '')]
+    def lanca(s, v, cat=None, meio=None):  # v em reais, como '32,00'
+        if not s.js("document.querySelector('#lan').open"): s.clica('#lanc')
+        if meio: s.clica('[data-l=mud]'); s.clica(f'[data-lp="{meio}"]'); s.clica('[data-l=ok]')
+        s.tecla(v if ',' in v else v + ',00')
+        if cat and not s.pg.locator(f'[data-lc={cat}]').count(): s.clica('[data-l=todas]')
+        s.clica(f'[data-lc={cat}]' if cat else '#lF'); s.pg.wait_for_timeout(100)
+    def formulario(s):  # o formulário completo de gasto fica em Mudar, Mais opções
+        if not s.js("document.querySelector('#lan').open"): s.clica('#lanc')
+        s.clica('[data-l=mud]'); s.clica('[data-l=form]')
     def dados(s): return json.loads(s.js("localStorage['folga-dados']"))
     def fecha(s): s.c.close()

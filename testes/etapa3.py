@@ -12,11 +12,12 @@ def tem(t, *ps):
     for p in ps: assert p in t, (p, t)
 def ultimo(a, desc): return next(v for v in a.dados()['itens'].values() if v['desc'] == desc)
 def fim(a): assert not a.erros, a.erros; a.fecha()
-def novo(a): a.js("location.hash='lancar'"); a.pg.wait_for_timeout(200)
+def novo(a): a.js("location.hash='lancar'"); a.pg.wait_for_timeout(200); a.formulario()
+def importar(a): a.clica('#lanc'); a.clica('#lan [data-l=importa]')
 
 with navegador() as b, servidor() as u:
     # ---- categorias
-    a = App(b, u, S, Q); tem(a.texto('section[data-v=hoje]'), 'aumenta os próximos dias'); novo(a); a.poe('#fValor', '20'); a.pg.screenshot(path='/tmp/t/cat1.png'); assert a.pg.locator('[data-chip=fRep]').first.is_visible() and a.pg.locator('[data-chip=fMeio]').first.is_visible()
+    a = App(b, u, S, Q); tem(a.conta(), 'aumenta os próximos dias'); novo(a); a.poe('#fValor', '20'); a.pg.screenshot(path='/tmp/t/cat1.png'); assert a.pg.locator('[data-chip=fRep]').first.is_visible() and a.pg.locator('[data-chip=fMeio]').first.is_visible()
     a.clica('[data-ct=comer]'); assert a.js("document.querySelector('[data-ct=comer]').getAttribute('aria-pressed')") == 'true'; a.clica('[data-ct=comer]'); assert a.js("document.querySelector('#fCat').value") == ''; a.clica('[data-ct=comer]'); a.salva()
     x = ultimo(a, 'Restaurante'); assert x['cat'] == 'comer' and x['sn'] is True and x['valor'] == 2000
     # aprende com o nome já usado, e o palpite marca o botão
@@ -36,16 +37,16 @@ with navegador() as b, servidor() as u:
     # ---- importar com estornos
     csv = 'date,title,amount\n2026-12-05,ASSAI,500.00\n2026-12-12,Estorno de Tênis,-300.00\n2026-12-15,Pagamento recebido,-900.00\n2026-12-16,Fone,80.00\n2026-12-18,Estorno Fone,-80.00\n2026-12-18,Loja sem par,-999.00'
     D2 = json.loads(json.dumps(S)); D2['itens']['mk'].update(sn=True, cat='mercado')
-    a = App(b, u, D2, Q); a.clica('[data-a=importa]'); a.poe('#iTxt', csv); t = a.texto('#iInfo'); tem(t, '1 compra nova', '3 estornos', '1 vai ganhar nome', '1 pagamento ignorado')
+    a = App(b, u, D2, Q); importar(a); a.poe('#iTxt', csv); t = a.texto('#iInfo'); tem(t, '1 compra nova', '3 estornos', '1 vai ganhar nome', '1 pagamento ignorado')
     tem(a.texto('#iLista'), 'dá nome a um “Mercado”', 'Estorno de Tênis', 'a compra não está no app'); a.js("document.querySelector('#iLista').scrollTop=9999;document.querySelector('#dlg').scrollTop=9999"); a.pg.screenshot(path='/tmp/t/imp.png'); a.salva()
     d = a.dados()['itens']; assert d['tn']['est'] == [{'data': '2026-12-12', 'valor': 30000}]; f = ultimo(a, 'Fone'); assert f['est'] == [{'data': '2026-12-18', 'valor': 8000}]; assert ultimo(a, 'ASSAI')['cat'] == 'mercado' and 'sn' not in ultimo(a, 'ASSAI'); tem(a.texto('#toast'), '2 compras importadas, 2 estornos registrados')
     # de novo: nada a fazer; e o Desfazer volta tudo
-    a.clica('[data-a=importa]'); a.poe('#iTxt', csv); tem(a.texto('#iLista'), 'parece já registrado'); assert a.js("document.querySelectorAll('#iLista input:checked').length") == 0; a.clica('[data-f=x]') if a.pg.locator('#f [data-f=x]').count() else None; fim(a)
-    a = App(b, u, D2, Q); a.clica('[data-a=importa]'); a.poe('#iTxt', csv); a.salva(); a.clica('#toast button'); a.pg.wait_for_timeout(200); assert a.dados()['itens'] == D2['itens']; fim(a)
+    importar(a); a.poe('#iTxt', csv); tem(a.texto('#iLista'), 'parece já registrado'); assert a.js("document.querySelectorAll('#iLista input:checked').length") == 0; a.clica('[data-f=x]') if a.pg.locator('#f [data-f=x]').count() else None; fim(a)
+    a = App(b, u, D2, Q); importar(a); a.poe('#iTxt', csv); a.salva(); a.clica('#toast button'); a.pg.wait_for_timeout(200); assert a.dados()['itens'] == D2['itens']; fim(a)
     # OFX só com estorno
-    a = App(b, u, S, Q); a.clica('[data-a=importa]'); a.poe('#iTxt', '<STMTTRN><DTPOSTED>20261212<TRNAMT>300.00<MEMO>Estorno Tenis\n</STMTTRN>'); tem(a.texto('#iInfo'), '1 estorno'); a.salva(); assert a.dados()['itens']['tn']['est'][0]['valor'] == 30000; fim(a)
+    a = App(b, u, S, Q); importar(a); a.poe('#iTxt', '<STMTTRN><DTPOSTED>20261212<TRNAMT>300.00<MEMO>Estorno Tenis\n</STMTTRN>'); tem(a.texto('#iInfo'), '1 estorno'); a.salva(); assert a.dados()['itens']['tn']['est'][0]['valor'] == 30000; fim(a)
     # ---- conferir fatura (janeiro: 500 + 30 + 300 = 830)
-    a = App(b, u, S, '2026-12-27T15:00:00Z'); a.aba('mes'); a.clica('section[data-v=mes] [data-a="m+"]'); tem(a.texto('#fats'), 'Toque para conferir'); a.clica('[data-fat=a]'); tem(a.texto('#f'), 'soma R$ 830,00')
+    a = App(b, u, S, '2026-12-27T15:00:00Z'); a.aba('mes'); a.clica('section[data-v=mes] [data-a="m+"]'); a.abre('[data-abre=pagar]'); tem(a.texto('#fats'), 'Toque para conferir'); a.clica('[data-fat=a]'); tem(a.texto('#f'), 'soma R$ 830,00')
     a.salva(); tem(a.texto('#fErr'), 'Digite o total'); a.poe('#uVal', '530'); tem(a.texto('#ftR'), 'R$ 300,00 a mais', 'Tênis'); a.poe('#uVal', '850,50'); tem(a.texto('#ftR'), 'Faltam R$ 20,50'); a.pg.screenshot(path='/tmp/t/fat.png')
     a.clica('[data-f=ftD]'); tem(a.texto('#fats'), 'Bate com o banco', 'R$ 850,50'); n = ultimo(a, 'Não identificado'); assert n['valor'] == 2050 and n['fat'] == '2027-01', n; a.pg.locator('#fats').scroll_into_view_if_needed(); a.pg.screenshot(path='/tmp/t/fat2.png')
     a.clica('#toast button'); a.pg.wait_for_timeout(200); tem(a.texto('#fats'), 'Toque para conferir', 'R$ 830,00'); a.clica('[data-fat=a]'); a.poe('#uVal', '830'); tem(a.texto('#ftR'), 'Bate.'); a.salva(); tem(a.texto('#fats'), 'Bate com o banco')

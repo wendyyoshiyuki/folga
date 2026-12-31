@@ -7,12 +7,12 @@ from exemplo import DADOS
 def retrato(b, url, dados, quando):
     a = App(b, url, dados, quando); o = {}
     for t in ('hoje', 'guardado', 'busca', 'cadastro'):
-        a.aba(t); o[t] = a.pg.inner_text(f'section[data-v={t}]')
+        a.aba(t); o[t] = a.pg.inner_text(f'section[data-v={t}]') + (a.conta() if t == 'hoje' else '')
     for t in ('mes', 'plano', 'acerto'):
         a.aba(t)
         for _ in range(3): a.js(f"document.querySelector('section[data-v={t}] [data-a=\"m-\"]').click()")
         for k in range(-3, 13):
-            a.js(f"document.querySelectorAll('section[data-v={t}] [aria-expanded=false]').forEach(e=>e.click())")
+            a.abre('[aria-expanded]')
             o[f'{t}{k:+}'] = a.pg.inner_text(f'section[data-v={t}]')
             a.js(f"document.querySelector('section[data-v={t}] [data-a=\"m+\"]').click()")
         a.js(f"for(let i=0;i<13;i++)document.querySelector('section[data-v={t}] [data-a=\"m-\"]').click()")
