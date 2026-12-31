@@ -42,7 +42,10 @@ Leia antes de mexer na interface. Atualize quando uma decisão mudar.
 - Movimento curto, e desligado quando o celular pede menos animação.
 
 ## Regras de cálculo
-- O gasto pesa no mês da compra; a fatura só diz quando pagar.
+- O gasto pesa no mês da compra. No crédito, pesa no mês em que a fatura dele fecha: a compra feita no dia do fechamento ou depois só conta no mês seguinte. O vencimento só diz quando pagar.
+- A fatura escolhida à mão no formulário muda também o mês em que o gasto pesa.
+- `compraM` é o mês da compra e `adia` diz quantos meses depois ela pesa. Data, ajuste, reajuste, encerramento, calendário, mostrador, semana e o gráfico do dia a dia seguem o mês da compra; folga, Mês, Plano e os totais do relatório seguem o mês em que pesa; faturas e Acerto seguem o vencimento.
+- Quando o gasto não conta no mês atual, o app diz em qual conta: ao salvar, em Últimos gastos e na prévia do formulário.
 - Só entra a parte de quem usa o app.
 - Guardado: base de 252 dias úteis, valor bruto, antes do imposto.
 
